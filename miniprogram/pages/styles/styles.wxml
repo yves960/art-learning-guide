@@ -1,0 +1,63 @@
+<!-- pages/styles/styles.wxml -->
+<view class="container">
+
+  <!-- 头部搜索 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      value="{{keyword}}"
+      placeholder="搜索艺术风格..."
+      bindinput="onSearch"
+    />
+    <text class="search-icon">🔍</text>
+  </view>
+
+  <!-- 分类筛选 -->
+  <scroll-view class="category-scroll" scroll-x>
+    <view
+      class="category-tab {{selectedCategory === null ? 'active' : ''}}"
+      bindtap="selectCategory"
+      data-id="{{null}}"
+    >
+      <text>全部</text>
+    </view>
+    <view
+      class="category-tab {{selectedCategory === item.id ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="selectCategory"
+      data-id="{{item.id}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 风格列表 -->
+  <view class="styles-list" wx:if="{{styles.length > 0}}">
+    <view class="style-card" wx:for="{{styles}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="style-header">
+        <text class="style-name">{{item.name}}</text>
+        <text class="style-period">{{item.period}}</text>
+      </view>
+      <view class="style-body">
+        <text class="style-origin">📍 {{item.origin}}</text>
+        <text class="style-desc">{{item.description}}</text>
+        <view class="style-features">
+          <text class="feature-tag" wx:for="{{item.features}}" wx:for-item="feature" wx:key="*this">{{feature}}</text>
+        </view>
+      </view>
+      <view class="style-footer">
+        <text class="style-representatives">代表：{{item.representatives[0].name}}</text>
+        <text class="style-action">查看 →</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{styles.length === 0}}">
+    <text class="empty-icon">🎨</text>
+    <text class="empty-text">没有找到相关风格</text>
+    <text class="empty-hint">试试其他关键词或分类</text>
+  </view>
+
+</view>

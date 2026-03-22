@@ -1,0 +1,93 @@
+<!-- pages/learn/learn.wxml -->
+<view class="container">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">{{styleName}}</text>
+    <view class="level-badge">{{level === 'beginner' ? '初学者' : level === 'intermediate' ? '进阶' : '高级'}}</view>
+  </view>
+
+  <!-- 进度概览 -->
+  <view class="progress-card" wx:if="{{progress}}">
+    <view class="progress-header">
+      <text class="progress-title">学习进度</text>
+      <text class="progress-count">{{currentStep + 1}}/{{learningPath.length}}</text>
+    </view>
+    <progress percent="{{(currentStep + 1) / learningPath.length * 100}}" stroke-width="8" activeColor="#667eea" backgroundColor="#eee" />
+  </view>
+
+  <!-- 学习路径 -->
+  <view class="path-section">
+    <view class="section-header">
+      <text class="section-title">学习路径</text>
+      <view class="level-switch">
+        <text
+          class="level-tab {{level === 'beginner' ? 'active' : ''}}"
+          bindtap="switchLevel"
+          data-level="beginner"
+        >初学者</text>
+        <text
+          class="level-tab {{level === 'intermediate' ? 'active' : ''}}"
+          bindtap="switchLevel"
+          data-level="intermediate"
+        >进阶</text>
+        <text
+          class="level-tab {{level === 'advanced' ? 'active' : ''}}"
+          bindtap="switchLevel"
+          data-level="advanced"
+        >高级</text>
+      </view>
+    </view>
+
+    <view class="steps-list">
+      <view
+        class="step-card {{index <= currentStep ? 'completed' : ''}} {{index === currentStep ? 'current' : ''}}"
+        wx:for="{{learningPath}}"
+        wx:key="title"
+      >
+        <view class="step-header">
+          <view class="step-number">{{index + 1}}</view>
+          <view class="step-info">
+            <text class="step-title">{{item.title}}</text>
+            <text class="step-duration">⏱️ {{item.duration}}</text>
+          </view>
+          <view class="step-status">
+            <text class="status-icon" wx:if="{{index < currentStep}}">✓</text>
+            <text class="status-icon" wx:elif="{{index === currentStep}}">📍</text>
+          </view>
+        </view>
+        <view class="step-content">
+          <text class="step-desc">{{item.content}}</text>
+        </view>
+        <view class="step-actions" wx:if="{{index === currentStep}}">
+          <button class="action-btn secondary" bindtap="startPractice" data-index="{{index}}">开始练习</button>
+          <button class="action-btn primary" bindtap="completeStep" data-index="{{index}}">标记完成</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tips-section">
+    <view class="section-title">学习提示</view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-icon">💡</text>
+        <text class="tip-text">按顺序完成每个学习步骤，打好基础</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">🎯</text>
+        <text class="tip-text">专注于当前步骤，不要急于求成</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">📚</text>
+        <text class="tip-text">多观察大师作品，学习他们的技法</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">✍️</text>
+        <text class="tip-text">勤加练习，量变才能引起质变</text>
+      </view>
+    </view>
+  </view>
+
+</view>

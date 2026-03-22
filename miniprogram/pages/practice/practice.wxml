@@ -1,0 +1,87 @@
+<!-- pages/practice/practice.wxml -->
+<view class="container" wx:if="{{!loading}}">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">练习时间</text>
+    <text class="subtitle">{{styleName}}</text>
+  </view>
+
+  <!-- 练习建议 -->
+  <view class="suggestion-card">
+    <view class="suggestion-header">
+      <text class="suggestion-title">AI 练习建议</text>
+      <text class="refresh-btn" bindtap="refreshSuggestion">🔄</text>
+    </view>
+    <view class="suggestion-content">
+      <text>{{suggestion}}</text>
+    </view>
+  </view>
+
+  <!-- 练习工具 -->
+  <view class="tools-section">
+    <view class="section-title">练习工具</view>
+    <view class="tools-grid">
+      <view class="tool-item">
+        <text class="tool-icon">⏱️</text>
+        <text class="tool-name">计时器</text>
+        <text class="tool-desc">记录练习时长</text>
+      </view>
+      <view class="tool-item">
+        <text class="tool-icon">📝</text>
+        <text class="tool-name">笔记</text>
+        <text class="tool-desc">记录心得体会</text>
+      </view>
+      <view class="tool-item">
+        <text class="tool-icon">📸</text>
+        <text class="tool-name">拍照</text>
+        <text class="tool-desc">记录作品</text>
+      </view>
+      <view class="tool-item">
+        <text class="tool-icon">💬</text>
+        <text class="tool-name">AI 交流</text>
+        <text class="tool-desc">获取指导</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 练习提示 -->
+  <view class="tips-section">
+    <view class="section-title">练习提示</view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-number">1</text>
+        <text class="tip-text">仔细阅读练习建议，理解练习目标</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">2</text>
+        <text class="tip-text">准备好必要的画材和工具</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">3</text>
+        <text class="tip-text">按照步骤进行，不要急于求成</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">4</text>
+        <text class="tip-text">完成后与大师作品对比</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">5</text>
+        <text class="tip-text">记录遇到的问题和心得</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="action-btn secondary" bindtap="startPractice">开始练习</button>
+    <button class="action-btn primary" bindtap="completePractice">完成练习</button>
+  </view>
+
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-state" wx:if="{{loading}}">
+  <text class="loading-icon">⏳</text>
+  <text class="loading-text">生成练习建议中...</text>
+</view>

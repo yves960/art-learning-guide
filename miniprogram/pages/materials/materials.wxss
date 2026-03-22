@@ -1,0 +1,212 @@
+/* pages/materials/materials.wxss */
+.container {
+  min-height: 100vh;
+  background: #F5F6FA;
+  padding-bottom: 150rpx;
+}
+
+/* 头部 */
+.header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 60rpx 30rpx;
+  color: #fff;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 预算选择 */
+.budget-selector {
+  background: #fff;
+  margin: 20rpx;
+  padding: 30rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2C3E50;
+  margin-bottom: 25rpx;
+}
+
+.budget-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15rpx;
+}
+
+.budget-option {
+  padding: 30rpx 20rpx;
+  background: #F5F6FA;
+  border-radius: 15rpx;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2rpx solid transparent;
+}
+
+.budget-option.active {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: #667eea;
+}
+
+.budget-icon {
+  display: block;
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.budget-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.budget-option.active .budget-label {
+  color: #667eea;
+  font-weight: 500;
+}
+
+/* 画材分区 */
+.materials-section {
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  margin-bottom: 25rpx;
+}
+
+.badge {
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.badge:not(.optional) {
+  background: #E74C3C;
+}
+
+.badge.optional {
+  background: #95A5A6;
+}
+
+/* 画材列表 */
+.materials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.material-card {
+  padding: 25rpx;
+  background: #F5F6FA;
+  border-radius: 15rpx;
+  border-left: 4rpx solid #667eea;
+}
+
+.material-card.optional {
+  border-left-color: #95A5A6;
+}
+
+.material-header {
+  margin-bottom: 15rpx;
+}
+
+.material-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2C3E50;
+}
+
+.material-details {
+  margin-bottom: 15rpx;
+}
+
+.detail-item {
+  margin-bottom: 10rpx;
+}
+
+.detail-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: #555;
+}
+
+.material-tips,
+.budget-tips {
+  padding: 15rpx;
+  background: rgba(230, 126, 34, 0.1);
+  border-radius: 10rpx;
+  margin-top: 10rpx;
+}
+
+.budget-tips {
+  background: rgba(149, 165, 166, 0.1);
+}
+
+.tips-icon,
+.budget-icon {
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+.tips-text,
+.budget-text {
+  font-size: 24rpx;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* 操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.1);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.action-btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.action-btn.secondary {
+  background: #F5F6FA;
+  color: #666;
+}

@@ -1,0 +1,117 @@
+<!-- pages/materials/materials.wxml -->
+<view class="container" wx:if="{{materials}}">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">画材推荐</text>
+    <text class="subtitle">{{styleName}}</text>
+  </view>
+
+  <!-- 预算选择 -->
+  <view class="budget-selector">
+    <view class="section-title">预算范围</view>
+    <view class="budget-options">
+      <view
+        class="budget-option {{budget === 'low' ? 'active' : ''}}"
+        bindtap="switchBudget"
+        data-budget="low"
+      >
+        <text class="budget-icon">💰</text>
+        <text class="budget-label">低预算</text>
+      </view>
+      <view
+        class="budget-option {{budget === 'medium' ? 'active' : ''}}"
+        bindtap="switchBudget"
+        data-budget="medium"
+      >
+        <text class="budget-icon">💵</text>
+        <text class="budget-label">中等预算</text>
+      </view>
+      <view
+        class="budget-option {{budget === 'high' ? 'active' : ''}}"
+        bindtap="switchBudget"
+        data-budget="high"
+      >
+        <text class="budget-icon">💎</text>
+        <text class="budget-label">高预算</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 必备画材 -->
+  <view class="materials-section">
+    <view class="section-header">
+      <text class="section-title">必备画材</text>
+      <text class="badge">必需</text>
+    </view>
+    <view class="materials-list">
+      <view class="material-card" wx:for="{{materials.materials.essential}}" wx:key="name">
+        <view class="material-header">
+          <text class="material-name">{{item.name}}</text>
+        </view>
+        <view class="material-details">
+          <view class="detail-item" wx:if="{{item.brands}}">
+            <text class="detail-label">推荐品牌：</text>
+            <text class="detail-value">{{item.brands.join('、')}}</text>
+          </view>
+          <view class="detail-item" wx:if="{{item.types}}">
+            <text class="detail-label">类型：</text>
+            <text class="detail-value">{{item.types.join('、')}}</text>
+          </view>
+          <view class="detail-item" wx:if="{{item.colors}}">
+            <text class="detail-label">颜色：</text>
+            <text class="detail-value">{{item.colors.slice(0, 5).join('、')}}{{item.colors.length > 5 ? '...' : ''}}</text>
+          </view>
+          <view class="detail-item" wx:if="{{item.sizes}}">
+            <text class="detail-label">尺寸：</text>
+            <text class="detail-value">{{item.sizes.join('、')}}</text>
+          </view>
+        </view>
+        <view class="material-tips" wx:if="{{item.tips}}">
+          <text class="tips-icon">💡</text>
+          <text class="tips-text">{{item.tips}}</text>
+        </view>
+        <view class="budget-tips" wx:if="{{item.budgetTips}}">
+          <text class="budget-icon">💰</text>
+          <text class="budget-text">{{item.budgetTips}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 可选画材 -->
+  <view class="materials-section" wx:if="{{materials.materials.optional.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">可选画材</text>
+      <text class="badge optional">可选</text>
+    </view>
+    <view class="materials-list">
+      <view class="material-card optional" wx:for="{{materials.materials.optional}}" wx:key="name">
+        <view class="material-header">
+          <text class="material-name">{{item.name}}</text>
+        </view>
+        <view class="material-details">
+          <view class="detail-item" wx:if="{{item.type}}">
+            <text class="detail-label">类型：</text>
+            <text class="detail-value">{{item.type}}</text>
+          </view>
+        </view>
+        <view class="material-tips" wx:if="{{item.tips}}">
+          <text class="tips-icon">💡</text>
+          <text class="tips-text">{{item.tips}}</text>
+        </view>
+        <view class="budget-tips" wx:if="{{item.budgetTips}}">
+          <text class="budget-icon">💰</text>
+          <text class="budget-text">{{item.budgetTips}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="action-btn secondary" bindtap="compareMaterials">画材对比</button>
+    <button class="action-btn primary" bindtap="copyMaterials">复制清单</button>
+  </view>
+
+</view>

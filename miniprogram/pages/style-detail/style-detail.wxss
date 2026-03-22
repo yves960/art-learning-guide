@@ -1,0 +1,267 @@
+/* pages/style-detail/style-detail.wxss */
+.container {
+  min-height: 100vh;
+  background: #F5F6FA;
+  padding-bottom: 150rpx;
+}
+
+/* 风格头部 */
+.style-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 60rpx 30rpx;
+  color: #fff;
+}
+
+.style-name {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.style-meta {
+  display: flex;
+  gap: 30rpx;
+}
+
+.style-period,
+.style-origin {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 分区 */
+.section {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2C3E50;
+  margin-bottom: 25rpx;
+}
+
+.copy-btn {
+  font-size: 24rpx;
+  color: #3498DB;
+  margin-left: auto;
+}
+
+.ai-badge {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+/* 风格描述 */
+.style-description {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* 特点列表 */
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15rpx;
+}
+
+.feature-bullet {
+  font-size: 32rpx;
+  color: #E74C3C;
+  line-height: 1;
+}
+
+.feature-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 艺术家列表 */
+.artists-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.artist-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #F5F6FA;
+  border-radius: 15rpx;
+}
+
+.artist-info {
+  flex: 1;
+}
+
+.artist-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 8rpx;
+}
+
+.artist-works {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.artist-action {
+  font-size: 26rpx;
+  color: #3498DB;
+}
+
+/* 水平选择 */
+.level-selector {
+  display: flex;
+  gap: 15rpx;
+}
+
+.level-option {
+  flex: 1;
+  padding: 20rpx;
+  background: #F5F6FA;
+  border-radius: 15rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.level-option.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+/* AI 建议 */
+.advice-content {
+  background: rgba(102, 126, 234, 0.05);
+  padding: 25rpx;
+  border-radius: 15rpx;
+  border-left: 4rpx solid #667eea;
+}
+
+.advice-content text {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* 画材 */
+.materials-section {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.material-category {
+}
+
+.category-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2C3E50;
+  margin-bottom: 15rpx;
+}
+
+.material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.material-item {
+  padding: 20rpx;
+  background: #F5F6FA;
+  border-radius: 15rpx;
+}
+
+.material-name {
+  display: block;
+  font-size: 28rpx;
+  color: #2C3E50;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.material-tips {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+/* 操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.1);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.action-btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+.action-btn.secondary {
+  background: #F5F6FA;
+  color: #666;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.loading-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #999;
+}
