@@ -3,7 +3,7 @@ App({
     userInfo: null,
     // 微信云托管环境使用云托管分配的域名
     // 本地开发/其他环境使用配置的地址
-    serverUrl: 'https://ACRYLIC-EXAMPLE-1234567.gz.tencentcs.com/api',
+    serverUrl: 'https://art-learning-guide-244975-6-1421126592.sh.run.tcloudbase.com/api',
     token: '',
     currentStyle: null,
     learningLevel: 'beginner', // beginner, intermediate, advanced
