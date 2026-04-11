@@ -163,9 +163,9 @@ ${styleName}的特点包括：${features.join('、')}。
 
   try {
     const response = await axios.post(
-      process.env.ZAI_API_URL || 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
+      'https://api.moonshot.cn/v1/chat/completions',
       {
-        model: 'glm-4',
+        model: 'moonshot-v1-8k',
         messages: [
           {
             role: 'system',
@@ -182,7 +182,7 @@ ${styleName}的特点包括：${features.join('、')}。
       {
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.ZAI_API_KEY}`
+          'Authorization': `Bearer ${process.env.KIMI_API_KEY}`
         }
       }
     );
