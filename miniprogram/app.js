@@ -2,7 +2,7 @@
 App({
   globalData: {
     userInfo: null,
-    serverUrl: 'http://localhost:3000/api',
+    serverUrl: 'https://accomplished-solace-production.up.railway.app/api',
     token: '',
     currentStyle: null,
     learningLevel: 'beginner', // beginner, intermediate, advanced
@@ -41,7 +41,7 @@ App({
           'Authorization': token ? `Bearer ${token}` : ''
         },
         success: (res) => {
-          if (res.statusCode === 200) {
+          if (res.statusCode >= 200 && res.statusCode < 300) {
             resolve(res.data);
           } else {
             reject(res.data);

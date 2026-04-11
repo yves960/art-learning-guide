@@ -3,15 +3,23 @@
 
   <!-- 头部 -->
   <view class="header">
-    <text class="title">练习时间</text>
-    <text class="subtitle">{{styleName}}</text>
+    <view class="header-overlay"></view>
+    <view class="header-content">
+      <text class="title">练习时间</text>
+      <text class="subtitle">{{styleName}}</text>
+    </view>
   </view>
 
   <!-- 练习建议 -->
   <view class="suggestion-card">
     <view class="suggestion-header">
-      <text class="suggestion-title">AI 练习建议</text>
-      <text class="refresh-btn" bindtap="refreshSuggestion">🔄</text>
+      <view class="suggestion-head">
+        <view class="section-dot"></view>
+        <text class="suggestion-title">AI 练习建议</text>
+      </view>
+      <view class="refresh-btn" bindtap="refreshSuggestion">
+        <view class="refresh-icon"></view>
+      </view>
     </view>
     <view class="suggestion-content">
       <text>{{suggestion}}</text>
@@ -20,25 +28,28 @@
 
   <!-- 练习工具 -->
   <view class="tools-section">
-    <view class="section-title">练习工具</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">练习工具</text>
+    </view>
     <view class="tools-grid">
       <view class="tool-item">
-        <text class="tool-icon">⏱️</text>
+        <view class="tool-shape tool-shape--timer"></view>
         <text class="tool-name">计时器</text>
         <text class="tool-desc">记录练习时长</text>
       </view>
       <view class="tool-item">
-        <text class="tool-icon">📝</text>
+        <view class="tool-shape tool-shape--note"></view>
         <text class="tool-name">笔记</text>
         <text class="tool-desc">记录心得体会</text>
       </view>
       <view class="tool-item">
-        <text class="tool-icon">📸</text>
+        <view class="tool-shape tool-shape--photo"></view>
         <text class="tool-name">拍照</text>
         <text class="tool-desc">记录作品</text>
       </view>
       <view class="tool-item">
-        <text class="tool-icon">💬</text>
+        <view class="tool-shape tool-shape--ai"></view>
         <text class="tool-name">AI 交流</text>
         <text class="tool-desc">获取指导</text>
       </view>
@@ -47,7 +58,10 @@
 
   <!-- 练习提示 -->
   <view class="tips-section">
-    <view class="section-title">练习提示</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">练习提示</text>
+    </view>
     <view class="tips-list">
       <view class="tip-item">
         <text class="tip-number">1</text>
@@ -82,6 +96,6 @@
 
 <!-- 加载状态 -->
 <view class="loading-state" wx:if="{{loading}}">
-  <text class="loading-icon">⏳</text>
+  <view class="loading-spinner"></view>
   <text class="loading-text">生成练习建议中...</text>
 </view>

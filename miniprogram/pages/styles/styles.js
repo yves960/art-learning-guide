@@ -4,6 +4,7 @@ const app = getApp();
 Page({
   data: {
     styles: [],
+    allStyles: [],
     categories: [],
     selectedCategory: null,
     keyword: ''
@@ -19,11 +20,20 @@ Page({
     this.loadCategories();
   },
 
+  onShow() {
+    if (app.globalData.pendingCategoryId) {
+      const categoryId = app.globalData.pendingCategoryId;
+      app.globalData.pendingCategoryId = null;
+      this.setData({ selectedCategory: categoryId });
+      this.loadStylesByCategory(categoryId);
+    }
+  },
+
   // 加载所有风格
   loadAllStyles() {
     app.request('/styles')
       .then(data => {
-        this.setData({ styles: data.styles });
+        this.setData({ styles: data.styles, allStyles: data.styles });
       })
       .catch(err => {
         console.error('加载风格失败', err);
@@ -38,7 +48,7 @@ Page({
   loadStylesByCategory(categoryId) {
     app.request(`/styles/category/${categoryId}`)
       .then(data => {
-        this.setData({ styles: data.styles });
+        this.setData({ styles: data.styles, allStyles: data.styles });
       })
       .catch(err => {
         console.error('加载风格失败', err);
@@ -62,13 +72,13 @@ Page({
     this.setData({ keyword });
 
     if (keyword) {
-      const filtered = this.data.styles.filter(style =>
+      const filtered = this.data.allStyles.filter(style =>
         style.name.includes(keyword) ||
         style.description.includes(keyword)
       );
       this.setData({ styles: filtered });
     } else {
-      this.loadAllStyles();
+      this.setData({ styles: this.data.allStyles });
     }
   },
 

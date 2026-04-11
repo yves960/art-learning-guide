@@ -3,25 +3,35 @@
 
   <!-- 风格头部 -->
   <view class="style-header">
-    <text class="style-name">{{style.name}}</text>
-    <view class="style-meta">
-      <text class="style-period">📅 {{style.period}}</text>
-      <text class="style-origin">📍 {{style.origin}}</text>
+    <view class="style-header-overlay"></view>
+    <view class="style-header-content">
+      <text class="style-name">{{style.name}}</text>
+      <view class="style-meta">
+        <text class="style-meta-item">{{style.period}}</text>
+        <view class="style-meta-divider"></view>
+        <text class="style-meta-item">{{style.origin}}</text>
+      </view>
     </view>
   </view>
 
   <!-- 风格介绍 -->
   <view class="section">
-    <view class="section-title">风格介绍</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">风格介绍</text>
+    </view>
     <text class="style-description">{{style.description}}</text>
   </view>
 
   <!-- 风格特点 -->
   <view class="section">
-    <view class="section-title">核心特点</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">核心特点</text>
+    </view>
     <view class="features-list">
       <view class="feature-item" wx:for="{{style.features}}" wx:key="*this">
-        <text class="feature-bullet">•</text>
+        <view class="feature-dot"></view>
         <text class="feature-text">{{item}}</text>
       </view>
     </view>
@@ -29,8 +39,9 @@
 
   <!-- 代表人物 -->
   <view class="section">
-    <view class="section-title">
-      <text>代表人物</text>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">代表人物</text>
       <text class="copy-btn" bindtap="copyWorks">复制作品</text>
     </view>
     <view class="artists-list">
@@ -39,14 +50,20 @@
           <text class="artist-name">{{item.name}}</text>
           <text class="artist-works">代表作：{{item.works[0]}}</text>
         </view>
-        <text class="artist-action">详情 →</text>
+        <view class="artist-action">
+          <text class="artist-action-text">详情</text>
+          <view class="artist-action-arrow"></view>
+        </view>
       </view>
     </view>
   </view>
 
   <!-- 学习水平选择 -->
   <view class="section">
-    <view class="section-title">学习水平</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">学习水平</text>
+    </view>
     <view class="level-selector">
       <view
         class="level-option {{level === 'beginner' ? 'active' : ''}}"
@@ -74,8 +91,9 @@
 
   <!-- AI 学习建议 -->
   <view class="section" wx:if="{{advice}}">
-    <view class="section-title">
-      <text>AI 学习建议</text>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">AI 学习建议</text>
       <text class="ai-badge">AI</text>
     </view>
     <view class="advice-content">
@@ -85,14 +103,17 @@
 
   <!-- 画材推荐 -->
   <view class="section" wx:if="{{materials}}">
-    <view class="section-title">画材推荐</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">画材推荐</text>
+    </view>
     <view class="materials-section">
       <view class="material-category">
         <text class="category-title">必备画材</text>
         <view class="material-list">
           <view class="material-item" wx:for="{{materials.materials.essential}}" wx:key="name">
             <text class="material-name">{{item.name}}</text>
-            <text class="material-tips" wx:if="{{item.tips}}">💡 {{item.tips}}</text>
+            <text class="material-tips" wx:if="{{item.tips}}">{{item.tips}}</text>
           </view>
         </view>
       </view>
@@ -101,7 +122,7 @@
         <view class="material-list">
           <view class="material-item" wx:for="{{materials.materials.optional}}" wx:key="name">
             <text class="material-name">{{item.name}}</text>
-            <text class="material-tips" wx:if="{{item.tips}}">💡 {{item.tips}}</text>
+            <text class="material-tips" wx:if="{{item.tips}}">{{item.tips}}</text>
           </view>
         </view>
       </view>
@@ -118,6 +139,6 @@
 
 <!-- 加载状态 -->
 <view class="loading-state" wx:if="{{loading}}">
-  <text class="loading-icon">⏳</text>
+  <view class="loading-spinner"></view>
   <text class="loading-text">加载中...</text>
 </view>

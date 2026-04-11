@@ -66,17 +66,21 @@ Page({
   copyMaterials() {
     if (!this.data.materials) return;
 
+    const materials = this.data.materials;
+    const essential = materials.essential || materials.materials?.essential || [];
+    const optional = materials.optional || materials.materials?.optional || [];
+
     let text = `${this.data.styleName} 画材清单\n\n`;
     text += `必备画材：\n`;
-    this.data.materials.materials.essential.forEach(item => {
+    essential.forEach(item => {
       text += `• ${item.name}`;
       if (item.tips) text += ` (${item.tips})`;
       text += '\n';
     });
 
-    if (this.data.materials.materials.optional.length > 0) {
+    if (optional.length > 0) {
       text += `\n可选画材：\n`;
-      this.data.materials.materials.optional.forEach(item => {
+      optional.forEach(item => {
         text += `• ${item.name}`;
         if (item.tips) text += ` (${item.tips})`;
         text += '\n';

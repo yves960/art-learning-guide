@@ -5,7 +5,7 @@ require('dotenv').config();
 
 const apiRoutes = require('./api');
 const { initDatabase } = require('./models/database');
-const stylesData = require('../../data/styles.json');
+const stylesData = require('./data/styles.json');
 
 // 创建 Express 应用
 const app = express();
@@ -37,19 +37,26 @@ app.use((err, req, res, next) => {
   });
 });
 
-// 初始化数据库
-initDatabase();
+// 初始化数据库并启动服务器
+async function start() {
+  try {
+    await initDatabase();
+  } catch (err) {
+    console.error('数据库初始化失败:', err.message);
+  }
 
-// 仅在直接运行时启动服务器
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`
+  if (require.main === module) {
+    app.listen(PORT, () => {
+      console.log(`
   🎨 艺术学习指南服务启动成功！
   📍 服务地址: http://localhost:${PORT}
   📚 已加载 ${stylesData.styles.length} 种艺术风格
-    `);
-  });
+      `);
+    });
+  }
 }
+
+start();
 
 // 导出 app 用于测试
 module.exports = app;

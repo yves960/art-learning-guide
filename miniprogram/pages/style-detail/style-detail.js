@@ -12,10 +12,11 @@ Page({
   },
 
   onLoad(options) {
-    if (options.styleId) {
-      this.setData({ styleId: options.styleId });
-      this.loadStyleDetail(options.styleId);
-      this.loadMaterials(options.styleId);
+    const styleId = options.styleId || options.id;
+    if (styleId) {
+      this.setData({ styleId });
+      this.loadStyleDetail(styleId);
+      this.loadMaterials(styleId);
       this.loadLevel();
     }
   },
@@ -73,6 +74,8 @@ Page({
   changeLevel(e) {
     const level = e.currentTarget.dataset.level;
     this.setData({ level });
+    app.globalData.learningLevel = level;
+    wx.setStorageSync('learningLevel', level);
     this.loadAdvice(this.data.styleId);
   },
 
@@ -92,8 +95,10 @@ Page({
 
   // 查看代表人物
   viewArtist(e) {
+    if (!this.data.style || !this.data.style.representatives) return;
     const index = e.currentTarget.dataset.index;
     const artist = this.data.style.representatives[index];
+    if (!artist) return;
     wx.showModal({
       title: artist.name,
       content: `${artist.description}\n\n代表作品：\n${artist.works.join('、')}`,
@@ -101,8 +106,8 @@ Page({
     });
   },
 
-  // 复制作品
   copyWorks() {
+    if (!this.data.style || !this.data.style.representatives) return;
     const works = this.data.style.representatives.map(r => r.name + ':' + r.works.join(',')).join('\n');
     wx.setClipboardData({
       data: works,

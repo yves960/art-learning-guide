@@ -3,15 +3,18 @@
 
   <!-- 用户信息卡片 -->
   <view class="user-card">
-    <view class="avatar">
-      <text class="avatar-text">{{userInfo ? userInfo.nickName.charAt(0) : '我'}}</text>
-    </view>
-    <view class="user-info">
-      <text class="user-name">{{userInfo ? userInfo.nickName : '艺术学习者'}}</text>
-      <text class="user-desc">{{app.globalData.learningLevel === 'beginner' ? '初学者' : app.globalData.learningLevel === 'intermediate' ? '进阶学习者' : '高级学习者'}}</text>
-    </view>
-    <view class="action-btn" bindtap="changeLevel">
-      <text>切换水平</text>
+    <view class="user-card-overlay"></view>
+    <view class="user-card-content">
+      <view class="avatar">
+        <text class="avatar-text">{{userInfo ? userInfo.nickName.charAt(0) : '我'}}</text>
+      </view>
+      <view class="user-info">
+        <text class="user-name">{{userInfo ? userInfo.nickName : '艺术学习者'}}</text>
+        <text class="user-desc">{{levelText}}</text>
+      </view>
+      <view class="action-btn" bindtap="changeLevel">
+        <text>切换水平</text>
+      </view>
     </view>
   </view>
 
@@ -37,12 +40,12 @@
 
   <!-- 菜单列表 -->
   <view class="menu-section">
-    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" bindtap="onMenuTap" data-url="{{item.url}}">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="title" bindtap="onMenuTap" data-url="{{item.url}}" data-title="{{item.title}}">
       <view class="menu-left">
-        <text class="menu-icon">{{item.icon}}</text>
+        <view class="menu-dot"></view>
         <text class="menu-text">{{item.title}}</text>
       </view>
-      <text class="menu-arrow">›</text>
+      <view class="menu-arrow"></view>
     </view>
   </view>
 
@@ -50,15 +53,16 @@
   <view class="menu-section">
     <view class="menu-item" bindtap="clearCache">
       <view class="menu-left">
-        <text class="menu-icon">🗑️</text>
+        <view class="menu-dot"></view>
         <text class="menu-text">清除缓存</text>
       </view>
-      <text class="menu-arrow">›</text>
+      <view class="menu-arrow"></view>
     </view>
   </view>
 
   <!-- 底部信息 -->
   <view class="footer">
+    <view class="footer-line"></view>
     <text class="footer-text">艺术学习指南 v1.0.0</text>
     <text class="footer-desc">用艺术点亮生活</text>
   </view>

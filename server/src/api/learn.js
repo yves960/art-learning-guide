@@ -3,6 +3,14 @@ const express = require('express');
 const router = express.Router();
 const { getDatabase } = require('../models/database');
 
+function safeJsonParse(str, fallback) {
+  try {
+    return JSON.parse(str || '[]');
+  } catch {
+    return fallback || [];
+  }
+}
+
 // 获取学习路径
 router.get('/path/:styleId', (req, res) => {
   const stylesData = req.app.locals.stylesData;
@@ -77,7 +85,7 @@ router.get('/progress/:styleId', (req, res) => {
           styleId: row.style_id,
           level: row.level,
           currentStep: row.current_step,
-          completedSteps: JSON.parse(row.completed_steps || '[]'),
+          completedSteps: safeJsonParse(row.completed_steps),
           startedAt: row.started_at,
           lastPracticedAt: row.last_practiced_at
         }
@@ -108,8 +116,7 @@ router.post('/progress/:styleId', (req, res) => {
       }
 
       if (row) {
-        // 更新现有进度
-        const completedSteps = JSON.parse(row.completed_steps || '[]');
+        const completedSteps = safeJsonParse(row.completed_steps);
         if (!completedSteps.includes(stepIndex)) {
           completedSteps.push(stepIndex);
         }

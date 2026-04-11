@@ -4,6 +4,7 @@ const app = getApp();
 Page({
   data: {
     userInfo: null,
+    levelText: '初学者',
     stats: {
       totalStyles: 4,
       learningStyles: 0,
@@ -11,10 +12,10 @@ Page({
       completedSteps: 0
     },
     menuList: [
-      { icon: '📊', title: '学习统计', url: '/pages/stats/stats' },
-      { icon: '🎯', title: '我的目标', url: '/pages/goals/goals' },
-      { icon: '📝', title: '练习记录', url: '/pages/records/records' },
-      { icon: '⚙️', title: '设置', url: '/pages/settings/settings' },
+      { icon: '📊', title: '学习统计', url: '' },
+      { icon: '🎯', title: '我的目标', url: '' },
+      { icon: '📝', title: '练习记录', url: '' },
+      { icon: '⚙️', title: '设置', url: '' },
       { icon: 'ℹ️', title: '关于', url: '' }
     ]
   },
@@ -22,10 +23,24 @@ Page({
   onLoad() {
     this.loadUserInfo();
     this.loadStats();
+    this.updateLevelText();
   },
 
   onShow() {
     this.loadStats();
+    this.updateLevelText();
+  },
+
+  // 更新学习水平文字
+  updateLevelText() {
+    const levelMap = {
+      'beginner': '初学者',
+      'intermediate': '进阶学习者',
+      'advanced': '高级学习者'
+    };
+    this.setData({
+      levelText: levelMap[app.globalData.learningLevel] || '初学者'
+    });
   },
 
   // 加载用户信息
@@ -53,11 +68,15 @@ Page({
 
   // 菜单点击
   onMenuTap(e) {
-    const url = e.currentTarget.dataset.url;
+    const { url, title } = e.currentTarget.dataset;
     if (url) {
       wx.navigateTo({ url });
     } else {
-      this.showAbout();
+      wx.showModal({
+        title: title,
+        content: '该功能正在开发中，敬请期待！',
+        showCancel: false
+      });
     }
   },
 
@@ -106,7 +125,14 @@ Page({
       content: '确定要清除所有缓存数据吗？',
       success: (res) => {
         if (res.confirm) {
+          const keepToken = app.globalData.token;
+          const keepLevel = app.globalData.learningLevel;
           wx.clearStorageSync();
+          if (keepLevel) wx.setStorageSync('learningLevel', keepLevel);
+          app.globalData.userInfo = null;
+          app.globalData.favoriteStyles = [];
+          this.setData({ userInfo: null });
+          this.updateLevelText();
           wx.showToast({
             title: '已清除',
             icon: 'success'

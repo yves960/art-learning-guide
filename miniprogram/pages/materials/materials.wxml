@@ -3,20 +3,26 @@
 
   <!-- 头部 -->
   <view class="header">
-    <text class="title">画材推荐</text>
-    <text class="subtitle">{{styleName}}</text>
+    <view class="header-overlay"></view>
+    <view class="header-content">
+      <text class="title">画材推荐</text>
+      <text class="subtitle">{{styleName}}</text>
+    </view>
   </view>
 
   <!-- 预算选择 -->
   <view class="budget-selector">
-    <view class="section-title">预算范围</view>
+    <view class="section-head">
+      <view class="section-dot"></view>
+      <text class="section-title">预算范围</text>
+    </view>
     <view class="budget-options">
       <view
         class="budget-option {{budget === 'low' ? 'active' : ''}}"
         bindtap="switchBudget"
         data-budget="low"
       >
-        <text class="budget-icon">💰</text>
+        <view class="budget-shape budget-shape--low"></view>
         <text class="budget-label">低预算</text>
       </view>
       <view
@@ -24,7 +30,7 @@
         bindtap="switchBudget"
         data-budget="medium"
       >
-        <text class="budget-icon">💵</text>
+        <view class="budget-shape budget-shape--medium"></view>
         <text class="budget-label">中等预算</text>
       </view>
       <view
@@ -32,7 +38,7 @@
         bindtap="switchBudget"
         data-budget="high"
       >
-        <text class="budget-icon">💎</text>
+        <view class="budget-shape budget-shape--high"></view>
         <text class="budget-label">高预算</text>
       </view>
     </view>
@@ -40,7 +46,8 @@
 
   <!-- 必备画材 -->
   <view class="materials-section">
-    <view class="section-header">
+    <view class="section-head">
+      <view class="section-dot"></view>
       <text class="section-title">必备画材</text>
       <text class="badge">必需</text>
     </view>
@@ -68,11 +75,9 @@
           </view>
         </view>
         <view class="material-tips" wx:if="{{item.tips}}">
-          <text class="tips-icon">💡</text>
           <text class="tips-text">{{item.tips}}</text>
         </view>
         <view class="budget-tips" wx:if="{{item.budgetTips}}">
-          <text class="budget-icon">💰</text>
           <text class="budget-text">{{item.budgetTips}}</text>
         </view>
       </view>
@@ -81,12 +86,13 @@
 
   <!-- 可选画材 -->
   <view class="materials-section" wx:if="{{materials.materials.optional.length > 0}}">
-    <view class="section-header">
+    <view class="section-head">
+      <view class="section-dot"></view>
       <text class="section-title">可选画材</text>
-      <text class="badge optional">可选</text>
+      <text class="badge badge--optional">可选</text>
     </view>
     <view class="materials-list">
-      <view class="material-card optional" wx:for="{{materials.materials.optional}}" wx:key="name">
+      <view class="material-card material-card--optional" wx:for="{{materials.materials.optional}}" wx:key="name">
         <view class="material-header">
           <text class="material-name">{{item.name}}</text>
         </view>
@@ -97,11 +103,9 @@
           </view>
         </view>
         <view class="material-tips" wx:if="{{item.tips}}">
-          <text class="tips-icon">💡</text>
           <text class="tips-text">{{item.tips}}</text>
         </view>
         <view class="budget-tips" wx:if="{{item.budgetTips}}">
-          <text class="budget-icon">💰</text>
           <text class="budget-text">{{item.budgetTips}}</text>
         </view>
       </view>

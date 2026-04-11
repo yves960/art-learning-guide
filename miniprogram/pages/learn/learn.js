@@ -22,6 +22,17 @@ Page({
     }
   },
 
+  onShow() {
+    if (app.globalData.pendingStyleId) {
+      const styleId = app.globalData.pendingStyleId;
+      const level = app.globalData.learningLevel || 'beginner';
+      app.globalData.pendingStyleId = null;
+      this.setData({ styleId, level });
+      this.loadLearningPath(styleId, level);
+      this.loadProgress(styleId, level);
+    }
+  },
+
   // 加载学习路径
   loadLearningPath(styleId, level) {
     app.request(`/learn/path/${styleId}?level=${level}`)

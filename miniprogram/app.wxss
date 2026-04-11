@@ -1,7 +1,26 @@
-/**app.wxss**/
+/**app.wxss — Nature Distilled 全局样式**/
+
+/* ── 全局设计令牌 ── */
 page {
-  background: #F5F6FA;
+  --terracotta: #C67B5C;
+  --sand: #D4C4A8;
+  --clay: #B5651D;
+  --cream: #F5F0E1;
+  --warm-bg: #FAF7F2;
+  --text-primary: #2C2420;
+  --text-secondary: #8B7E74;
+  --text-muted: #B5ADA6;
+  --white: #FFFFFF;
+  --shadow-sm: 0 2rpx 12rpx rgba(44, 36, 32, 0.06);
+  --shadow-md: 0 8rpx 30rpx rgba(44, 36, 32, 0.08);
+  --shadow-lg: 0 16rpx 48rpx rgba(44, 36, 32, 0.12);
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+
+  background: var(--warm-bg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--text-primary);
 }
 
 /* 通用按钮样式 */
@@ -12,51 +31,51 @@ page {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, var(--terracotta), var(--clay));
   color: #fff;
 }
 
 .btn-secondary {
-  background: #F5F6FA;
-  color: #666;
+  background: var(--cream);
+  color: var(--text-secondary);
 }
 
 /* 通用卡片 */
 .card {
-  background: #fff;
-  border-radius: 20rpx;
+  background: var(--white);
+  border-radius: var(--radius-md);
   padding: 30rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-sm);
 }
 
 /* 通用标题 */
 .section-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 20rpx;
 }
 
 /* 通用文本 */
 .text-primary {
-  color: #667eea;
+  color: var(--terracotta);
 }
 
 .text-success {
-  color: #2ECC71;
+  color: #7BA68C;
 }
 
 .text-warning {
-  color: #F39C12;
+  color: var(--clay);
 }
 
 .text-error {
-  color: #E74C3C;
+  color: #B85C5C;
 }
 
 .text-secondary {
-  color: #999;
+  color: var(--text-secondary);
 }
 
 /* 工具类 */
@@ -80,7 +99,7 @@ page {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+  transform: translateY(0);
   }
 }
 
