@@ -1,18 +1,20 @@
-// src/index.js
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
 const apiRoutes = require('./api');
-const { initDatabase } = require('./models/database');
+const { initDatabase, isMySQLMode } = require('./models/database');
 const stylesData = require('./data/styles.json');
 
 // 创建 Express 应用
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // 中间件
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -24,7 +26,11 @@ app.use('/api', apiRoutes);
 
 // 健康检查
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    mode: isMySQLMode() ? 'mysql' : 'sqlite',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // 错误处理
@@ -41,6 +47,7 @@ app.use((err, req, res, next) => {
 async function start() {
   try {
     await initDatabase();
+    console.log(`📦 数据库模式: ${isMySQLMode() ? 'MySQL' : 'SQLite'}`);
   } catch (err) {
     console.error('数据库初始化失败:', err.message);
   }
@@ -51,6 +58,7 @@ async function start() {
   🎨 艺术学习指南服务启动成功！
   📍 服务地址: http://localhost:${PORT}
   📚 已加载 ${stylesData.styles.length} 种艺术风格
+  🗄️  数据库: ${isMySQLMode() ? 'MySQL' : 'SQLite'}
       `);
     });
   }

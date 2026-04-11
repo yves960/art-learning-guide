@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./server
+    container_name: art-learning-backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - KIMI_API_KEY=${KIMI_API_KEY}
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=art_learning
+      - DB_USER=root
+      - DB_PASSWORD=${DB_PASSWORD:-rootpassword}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8
+    container_name: art-learning-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD:-rootpassword}
+      - MYSQL_DATABASE=art_learning
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:

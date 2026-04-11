@@ -1,7 +1,6 @@
-// api/learn.js
 const express = require('express');
 const router = express.Router();
-const { getDatabase } = require('../models/database');
+const { sqlGet, sqlRun } = require('../models/database');
 
 function safeJsonParse(str, fallback) {
   try {
@@ -59,44 +58,41 @@ router.get('/advice/:styleId', async (req, res) => {
 });
 
 // 获取学习进度
-router.get('/progress/:styleId', (req, res) => {
-  const db = getDatabase();
-  const userId = req.query.userId;
+router.get('/progress/:styleId', async (req, res) => {
+  const { userId } = req.query;
 
   if (!userId) {
     return res.status(400).json({ error: { message: '缺少用户ID' } });
   }
 
-  db.get(
-    'SELECT * FROM learning_progress WHERE user_id = ? AND style_id = ?',
-    [userId, req.params.styleId],
-    (err, row) => {
-      if (err) {
-        console.error('查询学习进度失败:', err);
-        return res.status(500).json({ error: { message: '查询失败' } });
-      }
+  try {
+    const row = await sqlGet(
+      'SELECT * FROM learning_progress WHERE user_id = ? AND style_id = ?',
+      [userId, req.params.styleId]
+    );
 
-      if (!row) {
-        return res.json({ progress: null });
-      }
-
-      res.json({
-        progress: {
-          styleId: row.style_id,
-          level: row.level,
-          currentStep: row.current_step,
-          completedSteps: safeJsonParse(row.completed_steps),
-          startedAt: row.started_at,
-          lastPracticedAt: row.last_practiced_at
-        }
-      });
+    if (!row) {
+      return res.json({ progress: null });
     }
-  );
+
+    res.json({
+      progress: {
+        styleId: row.style_id,
+        level: row.level,
+        currentStep: row.current_step,
+        completedSteps: safeJsonParse(row.completed_steps),
+        startedAt: row.started_at,
+        lastPracticedAt: row.last_practiced_at
+      }
+    });
+  } catch (err) {
+    console.error('查询学习进度失败:', err);
+    res.status(500).json({ error: { message: '查询失败' } });
+  }
 });
 
 // 更新学习进度
-router.post('/progress/:styleId', (req, res) => {
-  const db = getDatabase();
+router.post('/progress/:styleId', async (req, res) => {
   const { userId, level, stepIndex } = req.body;
 
   if (!userId || !level) {
@@ -105,52 +101,37 @@ router.post('/progress/:styleId', (req, res) => {
 
   const styleId = req.params.styleId;
 
-  // 查找或创建进度记录
-  db.get(
-    'SELECT * FROM learning_progress WHERE user_id = ? AND style_id = ? AND level = ?',
-    [userId, styleId, level],
-    (err, row) => {
-      if (err) {
-        console.error('查询学习进度失败:', err);
-        return res.status(500).json({ error: { message: '查询失败' } });
+  try {
+    const row = await sqlGet(
+      'SELECT * FROM learning_progress WHERE user_id = ? AND style_id = ? AND level = ?',
+      [userId, styleId, level]
+    );
+
+    if (row) {
+      const completedSteps = safeJsonParse(row.completed_steps);
+      if (!completedSteps.includes(stepIndex)) {
+        completedSteps.push(stepIndex);
       }
 
-      if (row) {
-        const completedSteps = safeJsonParse(row.completed_steps);
-        if (!completedSteps.includes(stepIndex)) {
-          completedSteps.push(stepIndex);
-        }
-
-        db.run(
-          `UPDATE learning_progress
-           SET current_step = ?, completed_steps = ?, last_practiced_at = CURRENT_TIMESTAMP
-           WHERE id = ?`,
-          [stepIndex, JSON.stringify(completedSteps), row.id],
-          function(err) {
-            if (err) {
-              console.error('更新学习进度失败:', err);
-              return res.status(500).json({ error: { message: '更新失败' } });
-            }
-            res.json({ success: true });
-          }
-        );
-      } else {
-        // 创建新进度记录
-        db.run(
-          `INSERT INTO learning_progress (user_id, style_id, level, current_step, completed_steps)
-           VALUES (?, ?, ?, ?, ?)`,
-          [userId, styleId, level, stepIndex, JSON.stringify([stepIndex])],
-          function(err) {
-            if (err) {
-              console.error('创建学习进度失败:', err);
-              return res.status(500).json({ error: { message: '创建失败' } });
-            }
-            res.json({ success: true });
-          }
-        );
-      }
+      await sqlRun(
+        `UPDATE learning_progress
+         SET current_step = ?, completed_steps = ?, last_practiced_at = CURRENT_TIMESTAMP
+         WHERE id = ?`,
+        [stepIndex, JSON.stringify(completedSteps), row.id]
+      );
+      res.json({ success: true });
+    } else {
+      await sqlRun(
+        `INSERT INTO learning_progress (user_id, style_id, level, current_step, completed_steps)
+         VALUES (?, ?, ?, ?, ?)`,
+        [userId, styleId, level, stepIndex, JSON.stringify([stepIndex])]
+      );
+      res.json({ success: true });
     }
-  );
+  } catch (err) {
+    console.error('更新学习进度失败:', err);
+    res.status(500).json({ error: { message: '更新失败' } });
+  }
 });
 
 // AI 生成学习建议
@@ -189,32 +170,27 @@ ${styleName}的特点包括：${features.join('、')}。
 
     return response.data.choices[0].message.content;
   } catch (error) {
-    console.error('AI 生成建议失败:', error);
+    console.error('AI 生成学习建议失败:', error);
     throw error;
   }
 }
 
-// 默认建议
+// 默认学习建议
 function getDefaultAdvice(style, level) {
-  const learningPath = style.learningPath[level] || [];
-  const firstStep = learningPath[0];
+  const advices = {
+    impressionism: {
+      beginner: '1. 先学习印象派的光影理论基础\n2. 练习户外快速写生\n3. 专注色彩搭配和光线表现',
+      intermediate: '1. 深入研究莫奈、雷诺阿等大师技法\n2. 尝试不同的光线条件下的创作\n3. 练习笔触的即兴表现',
+      advanced: '1. 形成个人独特的印象派风格\n2. 探索印象派与其他艺术风格的融合\n3. 进行大型创作项目的规划'
+    },
+    postimpressionism: {
+      beginner: '1. 了解后印象派的历史背景\n2. 分析梵高、塞尚、高更的作品特点\n3. 练习基础色彩理论',
+      intermediate: '1. 深入研究梵高的表现主义技法\n2. 练习塞尚的结构性素描\n3. 探索高更的装饰性色彩',
+      advanced: '1. 形成个人艺术风格\n2. 进行跨文化艺术探索\n3. 创作系列性作品'
+    }
+  };
 
-  return `
-学习${style.name}的建议：
-
-1. 从基础开始：${firstStep ? firstStep.content : '先了解该艺术风格的基本理念和特点'}
-
-2. 多看大师作品：仔细观察${style.representatives.map(r => r.name).join('、')}等代表画家的作品，分析他们的技法和用色。
-
-3. 循序渐进：按照学习路径，一步一个脚印地练习，不要急于求成。
-
-4. 多写生：艺术来源于生活，多从生活中寻找创作灵感。
-
-5. 坚持练习：每天保持一定的练习时间，量变才能引起质变。
-
-${style.id === 'sketching' ? '6. 重视基本功：素描是所有绘画的基础，要特别重视形体结构和明暗关系的练习。' : ''}
-${style.id.includes('impressionism') ? '6. 关注光影：印象派的核心是捕捉光影变化，要特别注意不同时间、不同天气下的光影表现。' : ''}
-  `;
+  return advices[style.id]?.[level] || `针对${style.name}的${level}阶段学习建议：基础理论学习、技法练习、作品分析、创作实践。`;
 }
 
 module.exports = router;

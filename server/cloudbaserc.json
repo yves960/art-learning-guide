@@ -1,0 +1,12 @@
+{
+  "envId": "",
+  "region": "ap-nanjing",
+  "framework": "container",
+  "containerOptions": {
+    "cpu": 1,
+    "mem": 1,
+    "containerPort": 3001,
+    "instanceCount": 1
+  },
+  "requires": ["mysql"]
+}

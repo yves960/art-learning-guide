@@ -1,11 +1,9 @@
-// api/practice.js
 const express = require('express');
 const router = express.Router();
-const { getDatabase } = require('../models/database');
+const { sqlAll, sqlRun } = require('../models/database');
 
 // 获取练习记录
-router.get('/list', (req, res) => {
-  const db = getDatabase();
+router.get('/list', async (req, res) => {
   const { userId, limit = 20, offset = 0, styleId } = req.query;
 
   if (!userId) {
@@ -21,43 +19,40 @@ router.get('/list', (req, res) => {
   }
 
   query += ' ORDER BY completed_at DESC LIMIT ? OFFSET ?';
-  params.push(limit, offset);
+  params.push(parseInt(limit, 10), parseInt(offset, 10));
 
-  db.all(query, params, (err, rows) => {
-    if (err) {
-      console.error('查询练习记录失败:', err);
-      return res.status(500).json({ error: { message: '查询失败' } });
-    }
-
+  try {
+    const rows = await sqlAll(query, params);
     res.json({ records: rows });
-  });
+  } catch (err) {
+    console.error('查询练习记录失败:', err);
+    res.status(500).json({ error: { message: '查询失败' } });
+  }
 });
 
 // 创建练习记录
-router.post('/create', (req, res) => {
-  const db = getDatabase();
+router.post('/create', async (req, res) => {
   const { userId, styleId, practiceType, content, imageUrl } = req.body;
 
   if (!userId || !styleId || !practiceType) {
     return res.status(400).json({ error: { message: '缺少必要参数' } });
   }
 
-  db.run(
-    `INSERT INTO practice_records (user_id, style_id, practice_type, content, image_url)
-     VALUES (?, ?, ?, ?, ?)`,
-    [userId, styleId, practiceType, content, imageUrl],
-    function(err) {
-      if (err) {
-        console.error('创建练习记录失败:', err);
-        return res.status(500).json({ error: { message: '创建失败' } });
-      }
+  try {
+    const result = await sqlRun(
+      `INSERT INTO practice_records (user_id, style_id, practice_type, content, image_url)
+       VALUES (?, ?, ?, ?, ?)`,
+      [userId, styleId, practiceType, content, imageUrl]
+    );
 
-      res.json({
-        id: this.lastID,
-        success: true
-      });
-    }
-  );
+    res.json({
+      id: result.lastID,
+      success: true
+    });
+  } catch (err) {
+    console.error('创建练习记录失败:', err);
+    res.status(500).json({ error: { message: '创建失败' } });
+  }
 });
 
 // 获取练习建议

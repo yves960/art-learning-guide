@@ -1,8 +1,9 @@
-// app.js
 App({
   globalData: {
     userInfo: null,
-    serverUrl: 'https://accomplished-solace-production.up.railway.app/api',
+    // 微信云托管环境使用云托管分配的域名
+    // 本地开发/其他环境使用配置的地址
+    serverUrl: 'https://ACRYLIC-EXAMPLE-1234567.gz.tencentcs.com/api',
     token: '',
     currentStyle: null,
     learningLevel: 'beginner', // beginner, intermediate, advanced
@@ -10,8 +11,23 @@ App({
   },
 
   onLaunch() {
+    this.detectEnvironment();
     this.checkLogin();
     this.loadUserPreferences();
+  },
+
+  // 检测运行环境
+  detectEnvironment() {
+    // #ifdef MP-WEIXIN
+    // 微信小程序环境
+    if (typeof wx.getAccountInfoSync === 'function') {
+      const accountInfo = wx.getAccountInfoSync();
+      // 云开发环境会在 envList 中体现
+      if (accountInfo.miniProgram && accountInfo.miniProgram.envVersion) {
+        console.log('微信小程序环境:', accountInfo.miniProgram.envVersion);
+      }
+    }
+    // #endif
   },
 
   checkLogin() {
