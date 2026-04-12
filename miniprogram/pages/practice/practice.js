@@ -18,6 +18,16 @@ Page({
       });
       this.loadStyleName(options.styleId);
       this.loadSuggestion(options.styleId);
+    } else {
+      // 从 TabBar 直接进入，无 styleId，显示引导
+      this.setData({ loading: false, noStyle: true });
+    }
+  },
+
+  onShow() {
+    // TabBar 页面每次显示时，如果有 styleId 则刷新建议
+    if (this.data.styleId && !this.data.loading) {
+      this.loadSuggestion(this.data.styleId);
     }
   },
 

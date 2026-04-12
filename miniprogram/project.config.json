@@ -47,8 +47,8 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "2.19.4",
-  "appid": "wxc6290a6c0e85f919",
+  "libVersion": "3.15.2",
+  "appid": "wx70bd4b6d3047839c",
   "projectname": "art-learning-guide",
   "condition": {},
   "editorSetting": {

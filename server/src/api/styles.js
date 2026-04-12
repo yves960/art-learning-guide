@@ -11,6 +11,22 @@ router.get('/', (req, res) => {
   });
 });
 
+// 搜索风格
+router.get('/search', (req, res) => {
+  const { q } = req.query;
+  if (!q) {
+    return res.status(400).json({ error: { message: '缺少搜索关键词' } });
+  }
+  const stylesData = req.app.locals.stylesData;
+  const keyword = q.toLowerCase();
+  const results = stylesData.styles.filter(s =>
+    s.name.toLowerCase().includes(keyword) ||
+    (s.description && s.description.toLowerCase().includes(keyword)) ||
+    (s.features && s.features.some(f => f.toLowerCase().includes(keyword)))
+  );
+  res.json({ styles: results, total: results.length });
+});
+
 // 获取单个艺术风格详情
 router.get('/:styleId', (req, res) => {
   const stylesData = req.app.locals.stylesData;

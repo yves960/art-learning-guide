@@ -2,6 +2,17 @@
 const express = require('express');
 const router = express.Router();
 
+// 获取所有画材列表
+router.get('/', (req, res) => {
+  const stylesData = req.app.locals.stylesData;
+  const allMaterials = stylesData.styles.map(style => ({
+    styleId: style.id,
+    styleName: style.name,
+    materials: style.materials
+  }));
+  res.json({ materials: allMaterials });
+});
+
 // 画材对比（必须在 /:styleId 前定义，否则 "compare" 会被匹配为 styleId）
 router.get('/compare/:materialType', (req, res) => {
   const materialType = req.params.materialType;

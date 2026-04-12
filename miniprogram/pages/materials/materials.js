@@ -10,11 +10,14 @@ Page({
   },
 
   onLoad(options) {
-    if (options.styleId) {
-      this.setData({ styleId: options.styleId });
-      this.loadMaterials(options.styleId);
-      this.loadStyleName(options.styleId);
+    if (!options.styleId) {
+      wx.showToast({ title: '请从风格详情进入', icon: 'none', duration: 2000 });
+      setTimeout(() => wx.navigateBack({ delta: 1 }), 2000);
+      return;
     }
+    this.setData({ styleId: options.styleId });
+    this.loadMaterials(options.styleId);
+    this.loadStyleName(options.styleId);
   },
 
   // 加载画材

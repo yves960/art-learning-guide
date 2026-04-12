@@ -63,10 +63,16 @@ Page({
     const level = app.globalData.learningLevel;
     app.request(`/learn/advice/${styleId}?level=${level}`)
       .then(data => {
-        this.setData({ advice: data.advice });
+        const advice = data.advice || '';
+        if (!advice || data.fallback) {
+          this.setData({ advice: advice || '暂无学习建议，请稍后再试。' });
+        } else {
+          this.setData({ advice });
+        }
       })
       .catch(err => {
         console.error('加载建议失败', err);
+        this.setData({ advice: '学习建议加载失败，请检查网络后重试。' });
       });
   },
 

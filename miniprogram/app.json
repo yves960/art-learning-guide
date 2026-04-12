@@ -40,6 +40,12 @@
         "selectedIconPath": "images/learn-active.png"
       },
       {
+        "pagePath": "pages/practice/practice",
+        "text": "练习",
+        "iconPath": "images/learn.png",
+        "selectedIconPath": "images/learn-active.png"
+      },
+      {
         "pagePath": "pages/mine/mine",
         "text": "我的",
         "iconPath": "images/mine.png",
@@ -48,5 +54,6 @@
     ]
   },
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json"
 }

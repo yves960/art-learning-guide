@@ -53,16 +53,26 @@ Page({
 
   // 加载统计
   loadStats() {
-    const learningStyles = wx.getStorageSync('learningStyles') || [];
-    const practiceRecords = wx.getStorageSync('practiceRecords') || [];
+    const userId = app.globalData.userId || 'temp';
 
-    this.setData({
-      stats: {
-        totalStyles: 4,
-        learningStyles: learningStyles.length,
-        practiceCount: practiceRecords.length,
-        completedSteps: practiceRecords.reduce((acc, r) => acc + (r.completedSteps?.length || 0), 0)
-      }
+    // 并行获取风格总数和练习记录
+    Promise.all([
+      app.request('/styles').catch(() => null),
+      app.request(`/practice/list?userId=${userId}&limit=100`).catch(() => null)
+    ]).then(([stylesData, practiceData]) => {
+      const totalStyles = stylesData?.styles?.length || 0;
+      const records = practiceData?.records || [];
+      const practiceCount = records.length;
+      const styleSet = new Set(records.map(r => r.style_id));
+
+      this.setData({
+        stats: {
+          totalStyles,
+          learningStyles: styleSet.size,
+          practiceCount,
+          completedSteps: practiceCount
+        }
+      });
     });
   },
 

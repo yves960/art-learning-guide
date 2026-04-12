@@ -1,22 +1,6 @@
-/* pages/styles/styles.wxss — Nature Distilled */
+@import "../../styles/tokens.wxss";
 
 .container {
-  --terracotta: #C67B5C;
-  --sand: #D4C4A8;
-  --clay: #B5651D;
-  --cream: #F5F0E1;
-  --warm-bg: #FAF7F2;
-  --text-primary: #2C2420;
-  --text-secondary: #8B7E74;
-  --text-muted: #B5ADA6;
-  --white: #FFFFFF;
-  --shadow-sm: 0 2rpx 12rpx rgba(44, 36, 32, 0.06);
-  --shadow-md: 0 8rpx 30rpx rgba(44, 36, 32, 0.08);
-  --shadow-lg: 0 16rpx 48rpx rgba(44, 36, 32, 0.12);
-  --radius-sm: 16rpx;
-  --radius-md: 24rpx;
-  --radius-lg: 32rpx;
-
   min-height: 100vh;
   background: #FAF7F2;
 }
@@ -31,7 +15,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2rpx 12rpx rgba(44, 36, 32, 0.06);
 }
 
 .search-icon-wrap {
@@ -106,10 +90,10 @@
 
 .style-card {
   background: var(--white);
-  border-radius: var(--radius-md);
+  border-radius: 24rpx;
   padding: 32rpx;
   margin-bottom: 20rpx;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2rpx 12rpx rgba(44, 36, 32, 0.06);
 }
 
 .style-header {
