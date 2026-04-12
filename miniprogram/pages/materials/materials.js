@@ -3,37 +3,101 @@ const app = getApp();
 
 Page({
   data: {
+    pickerMode: false,
+    styleOptions: [],
     materials: null,
     styleName: '',
     styleId: '',
-    budget: 'medium'
+    budget: 'medium',
+    loading: true
   },
 
   onLoad(options) {
-    if (!options.styleId) {
-      wx.showToast({ title: '请从风格详情进入', icon: 'none', duration: 2000 });
-      setTimeout(() => wx.navigateBack({ delta: 1 }), 2000);
-      return;
+    if (options.styleId) {
+      this.enterDetail(options.styleId);
+    } else {
+      this.setData({ pickerMode: true, loading: true, materials: null });
+      this.loadStylePicker();
     }
-    this.setData({ styleId: options.styleId });
-    this.loadMaterials(options.styleId);
-    this.loadStyleName(options.styleId);
   },
 
-  // 加载画材
-  loadMaterials(styleId) {
-    app.request(`/materials/${styleId}`)
+  onShow() {
+    const pending = app.globalData.pendingMaterialsStyleId;
+    if (pending) {
+      app.globalData.pendingMaterialsStyleId = null;
+      this.enterDetail(pending);
+    }
+  },
+
+  loadStylePicker() {
+    app
+      .request('/styles')
       .then(data => {
-        this.setData({ materials: data });
+        const list = (data.styles || []).map(s => ({
+          id: s.id,
+          name: s.name,
+          period: s.period,
+          origin: s.origin
+        }));
+        this.setData({
+          styleOptions: list,
+          loading: false
+        });
       })
       .catch(err => {
-        console.error('加载画材失败', err);
+        console.error('加载风格列表失败', err);
+        this.setData({ loading: false });
+        wx.showToast({ title: '加载失败', icon: 'none' });
       });
   },
 
-  // 加载风格名称
+  enterDetail(styleId) {
+    this.setData({
+      pickerMode: false,
+      styleId,
+      materials: null,
+      loading: true,
+      budget: 'medium'
+    });
+    this.loadMaterials(styleId);
+    this.loadStyleName(styleId);
+  },
+
+  onPickStyle(e) {
+    const styleId = e.currentTarget.dataset.id;
+    if (!styleId) return;
+    this.enterDetail(styleId);
+  },
+
+  backToPicker() {
+    this.setData({
+      pickerMode: true,
+      materials: null,
+      styleId: '',
+      styleName: '',
+      loading: false
+    });
+    if (!this.data.styleOptions.length) {
+      this.loadStylePicker();
+    }
+  },
+
+  loadMaterials(styleId) {
+    app
+      .request(`/materials/${styleId}`)
+      .then(data => {
+        this.setData({ materials: data, loading: false });
+      })
+      .catch(err => {
+        console.error('加载画材失败', err);
+        this.setData({ loading: false });
+        wx.showToast({ title: '加载画材失败', icon: 'none' });
+      });
+  },
+
   loadStyleName(styleId) {
-    app.request(`/styles/${styleId}`)
+    app
+      .request(`/styles/${styleId}`)
       .then(data => {
         this.setData({ styleName: data.name });
       })
@@ -42,21 +106,23 @@ Page({
       });
   },
 
-  // 切换预算
   switchBudget(e) {
     const budget = e.currentTarget.dataset.budget;
     this.setData({ budget });
 
-    app.request(`/materials/${this.data.styleId}/recommend?budget=${budget}`)
+    app
+      .request(`/materials/${this.data.styleId}/recommend?budget=${budget}`)
       .then(data => {
-        this.setData({ materials: data });
+        const normalized = data.recommendations
+          ? { ...data, materials: data.recommendations }
+          : data;
+        this.setData({ materials: normalized });
       })
       .catch(err => {
         console.error('加载推荐失败', err);
       });
   },
 
-  // 查看画材对比
   compareMaterials() {
     wx.showModal({
       title: '画材对比',
@@ -65,7 +131,6 @@ Page({
     });
   },
 
-  // 复制画材列表
   copyMaterials() {
     if (!this.data.materials) return;
 

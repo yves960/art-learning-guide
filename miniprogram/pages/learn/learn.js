@@ -75,6 +75,12 @@ Page({
     })
       .then(data => {
         if (data.success) {
+          const key = 'learnedStyles';
+          let learned = wx.getStorageSync(key) || [];
+          if (!learned.includes(styleId)) {
+            learned = [...learned, styleId];
+            wx.setStorageSync(key, learned);
+          }
           wx.showToast({
             title: '已完成',
             icon: 'success'

@@ -5,7 +5,8 @@ App({
     token: '',
     currentStyle: null,
     learningLevel: 'beginner', // beginner, intermediate, advanced
-    favoriteStyles: []
+    favoriteStyles: [],
+    pendingMaterialsStyleId: null
   },
 
   onLaunch() {

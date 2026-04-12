@@ -1,16 +1,46 @@
-<!-- pages/materials/materials.wxml -->
-<view class="container" wx:if="{{materials}}">
+<!-- 从 Tab 进入：先选风格 -->
+<view class="picker-page" wx:if="{{pickerMode}}">
+  <view class="header header--picker">
+    <view class="header-overlay"></view>
+    <view class="header-content">
+      <text class="title">画材推荐</text>
+      <text class="subtitle">选择艺术风格，查看对应画材清单</text>
+    </view>
+  </view>
 
-  <!-- 头部 -->
+  <view class="picker-loading" wx:if="{{loading}}">
+    <text class="picker-loading-text">加载中…</text>
+  </view>
+
+  <view class="picker-list" wx:else>
+    <view
+      class="picker-row"
+      wx:for="{{styleOptions}}"
+      wx:key="id"
+      bindtap="onPickStyle"
+      data-id="{{item.id}}"
+    >
+      <view class="picker-row-main">
+        <text class="picker-name">{{item.name}}</text>
+        <text class="picker-meta">{{item.period}} · {{item.origin}}</text>
+      </view>
+      <view class="picker-arrow"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 已选风格：画材详情（与从详情页进入一致） -->
+<view class="container" wx:elif="{{materials}}">
+
   <view class="header">
     <view class="header-overlay"></view>
     <view class="header-content">
       <text class="title">画材推荐</text>
       <text class="subtitle">{{styleName}}</text>
+      <text class="header-change" bindtap="backToPicker">更换风格</text>
     </view>
   </view>
 
-  <!-- 预算选择 -->
   <view class="budget-selector">
     <view class="section-head">
       <view class="section-dot"></view>
@@ -44,7 +74,6 @@
     </view>
   </view>
 
-  <!-- 必备画材 -->
   <view class="materials-section">
     <view class="section-head">
       <view class="section-dot"></view>
@@ -84,8 +113,7 @@
     </view>
   </view>
 
-  <!-- 可选画材 -->
-  <view class="materials-section" wx:if="{{materials.materials.optional.length > 0}}">
+  <view class="materials-section" wx:if="{{materials.materials.optional && materials.materials.optional.length > 0}}">
     <view class="section-head">
       <view class="section-dot"></view>
       <text class="section-title">可选画材</text>
@@ -112,10 +140,13 @@
     </view>
   </view>
 
-  <!-- 操作按钮 -->
   <view class="action-bar">
     <button class="action-btn secondary" bindtap="compareMaterials">画材对比</button>
     <button class="action-btn primary" bindtap="copyMaterials">复制清单</button>
   </view>
 
+</view>
+
+<view class="picker-loading" wx:else>
+  <text class="picker-loading-text">加载中…</text>
 </view>

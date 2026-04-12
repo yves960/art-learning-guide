@@ -1,123 +1,92 @@
 <!-- pages/index/index.wxml -->
-<!-- 设计风格: Nature Distilled（自然提炼） — 暖调大地色系，画廊式留白，去掉所有 emoji -->
+<!-- 设计风格: Nature Distilled — 艺术展厅入口 -->
 
 <view class="page">
 
-  <!-- ═══ 沉浸式 Hero 区域 ═══ -->
+  <!-- ═══ Hero 区域 — 标题 + 副标题 ═══ -->
   <view class="hero">
     <view class="hero-overlay"></view>
     <view class="hero-content">
-      <text class="hero-tag">ART LEARNING GUIDE</text>
       <text class="hero-title">艺术学习指南</text>
-      <text class="hero-subtitle">每一次落笔，都是与美的对话</text>
-    </view>
-
-    <!-- 水平选择器 - 贴在 hero 底部 -->
-    <view class="level-bar">
-      <text class="level-chip {{userLevel === 'beginner' ? 'level-chip--active' : ''}}" bindtap="changeLevel" data-level="beginner">初学</text>
-      <text class="level-chip {{userLevel === 'intermediate' ? 'level-chip--active' : ''}}" bindtap="changeLevel" data-level="intermediate">进阶</text>
-      <text class="level-chip {{userLevel === 'advanced' ? 'level-chip--active' : ''}}" bindtap="changeLevel" data-level="advanced">高级</text>
+      <text class="hero-subtitle">从一幅画开始你的艺术之旅</text>
     </view>
   </view>
 
-  <!-- ═══ 精选风格 — 沉浸大卡片 ═══ -->
-  <view class="block" wx:if="{{featuredStyle}}">
-    <view class="block-head">
-      <view class="block-dot"></view>
-      <text class="block-label">精选风格</text>
-    </view>
-    <view class="featured" bindtap="goToStyleDetail" data-id="{{featuredStyle.id}}">
-      <view class="featured-visual">
-        <view class="featured-visual-inner">
-          <text class="featured-period">{{featuredStyle.period}}</text>
-          <text class="featured-name">{{featuredStyle.name}}</text>
-          <text class="featured-origin">{{featuredStyle.origin}}</text>
+  <!-- ═══ 作品轮播 — 大图铺满 · 自动 5s + 滑动 + 指示点 ═══ -->
+  <view class="carousel-section" wx:if="{{carouselItems.length > 0}}">
+    <swiper
+      class="work-swiper"
+      circular="{{carouselItems.length > 1}}"
+      autoplay="{{carouselItems.length > 1}}"
+      interval="5000"
+      duration="500"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255, 255, 255, 0.35)"
+      indicator-active-color="#FAF7F2"
+      bindchange="onSwiperChange"
+      current="{{currentSlide}}"
+    >
+      <swiper-item wx:for="{{carouselItems}}" wx:key="id">
+        <view class="carousel-slide-wrap" bindtap="onCarouselTap" data-index="{{index}}">
+          <view class="slide-visual">
+            <image
+              class="slide-image"
+              src="{{item.imageUrl}}"
+              mode="aspectFill"
+              lazy-load="{{false}}"
+              show-menu-by-longpress="{{false}}"
+            />
+            <view class="slide-scrim"></view>
+            <view class="slide-content">
+              <text class="slide-style-name">{{item.styleName}}</text>
+              <text class="slide-title">{{item.title}}</text>
+              <text class="slide-artist">{{item.artist}}</text>
+              <text class="slide-tagline">{{item.tagline}}</text>
+              <text class="slide-hint">轻触进入风格详情</text>
+            </view>
+          </view>
         </view>
-      </view>
-      <view class="featured-body">
-        <text class="featured-desc">{{featuredStyle.description}}</text>
-        <view class="featured-cta">
-          <text class="featured-cta-text">深入了解</text>
-          <view class="featured-cta-arrow"></view>
-        </view>
-      </view>
-    </view>
+      </swiper-item>
+    </swiper>
   </view>
 
-  <!-- ═══ 为你推荐 — 横向卡片 ═══ -->
+  <!-- ═══ 推荐风格 — 横向卡片 ═══ -->
   <view class="block">
     <view class="block-head">
       <view class="block-head-left">
         <view class="block-dot"></view>
-        <text class="block-label">为你推荐</text>
+        <view class="block-head-texts">
+          <text class="block-label">推荐风格</text>
+          <text class="block-sub">点击进入详情，再选学习水平</text>
+        </view>
       </view>
       <text class="block-more" bindtap="goToAllStyles">查看全部</text>
     </view>
     <scroll-view class="rec-scroll" scroll-x enhanced show-scrollbar="{{false}}">
       <view class="rec-list">
-        <view class="rec-card" wx:for="{{recommendedStyles}}" wx:key="id" bindtap="goToStyleDetail" data-id="{{item.id}}">
-          <view class="rec-card-visual rec-card-visual--{{index % 3}}">
+        <view
+          class="rec-card"
+          wx:for="{{recommendedStyles}}"
+          wx:key="id"
+          bindtap="goToStyleDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="rec-card-visual" style="background: {{item.gradient}};">
             <text class="rec-card-period">{{item.period}}</text>
+            <view class="rec-card-badge" wx:if="{{item.learned}}">
+              <text class="rec-card-badge-text">已学</text>
+            </view>
           </view>
           <view class="rec-card-body">
             <text class="rec-card-name">{{item.name}}</text>
             <text class="rec-card-origin">{{item.origin}}</text>
+            <view class="rec-card-features" wx:if="{{item.features && item.features.length}}">
+              <text class="rec-card-feature">{{item.features[0]}}</text>
+            </view>
           </view>
         </view>
       </view>
     </scroll-view>
-  </view>
-
-  <!-- ═══ 分类浏览 — 双列网格 ═══ -->
-  <view class="block">
-    <view class="block-head">
-      <view class="block-dot"></view>
-      <text class="block-label">分类浏览</text>
-    </view>
-    <view class="cat-grid">
-      <view class="cat-card" wx:for="{{categories}}" wx:key="id" bindtap="goToCategory" data-id="{{item.id}}">
-        <view class="cat-card-bar cat-card-bar--{{index % 4}}"></view>
-        <text class="cat-card-name">{{item.name}}</text>
-        <text class="cat-card-desc">{{item.description}}</text>
-      </view>
-    </view>
-  </view>
-
-  <!-- ═══ 开始探索 — 横向卡片 ═══ -->
-  <view class="block">
-    <view class="block-head">
-      <view class="block-dot"></view>
-      <text class="block-label">开始探索</text>
-    </view>
-    <view class="explore-grid">
-      <view class="explore-card" bindtap="goToLearn" data-id="realism">
-        <view class="explore-visual explore-visual--warm">
-          <view class="explore-shape"></view>
-        </view>
-        <view class="explore-info">
-          <text class="explore-name">写实主义</text>
-          <text class="explore-tag">从观察开始</text>
-        </view>
-      </view>
-      <view class="explore-card" bindtap="goToLearn" data-id="impressionism">
-        <view class="explore-visual explore-visual--cool">
-          <view class="explore-shape"></view>
-        </view>
-        <view class="explore-info">
-          <text class="explore-name">印象派</text>
-          <text class="explore-tag">捕捉光影</text>
-        </view>
-      </view>
-      <view class="explore-card" bindtap="goToLearn" data-id="post-impressionism">
-        <view class="explore-visual explore-visual--deep">
-          <view class="explore-shape"></view>
-        </view>
-        <view class="explore-info">
-          <text class="explore-name">后印象派</text>
-          <text class="explore-tag">情感表达</text>
-        </view>
-      </view>
-    </view>
   </view>
 
   <!-- 底部安全距离 -->

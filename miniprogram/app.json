@@ -40,10 +40,10 @@
         "selectedIconPath": "images/learn-active.png"
       },
       {
-        "pagePath": "pages/practice/practice",
-        "text": "练习",
-        "iconPath": "images/learn.png",
-        "selectedIconPath": "images/learn-active.png"
+        "pagePath": "pages/materials/materials",
+        "text": "画材",
+        "iconPath": "images/styles.png",
+        "selectedIconPath": "images/styles-active.png"
       },
       {
         "pagePath": "pages/mine/mine",

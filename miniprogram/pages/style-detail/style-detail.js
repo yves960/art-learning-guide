@@ -85,10 +85,13 @@ Page({
     this.loadAdvice(this.data.styleId);
   },
 
-  // 去学习
+  // 去学习（学习页为 Tab，需 switchTab + 全局 pending）
   goToLearn() {
-    wx.navigateTo({
-      url: `/pages/learn/learn?styleId=${this.data.styleId}&level=${this.data.level}`
+    app.globalData.pendingStyleId = this.data.styleId;
+    app.globalData.learningLevel = this.data.level;
+    wx.setStorageSync('learningLevel', this.data.level);
+    wx.switchTab({
+      url: '/pages/learn/learn'
     });
   },
 
