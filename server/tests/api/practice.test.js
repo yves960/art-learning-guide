@@ -21,6 +21,12 @@ describe('Practice API', () => {
       expect(res.body.error).toBeDefined();
     });
 
+    test('returns 400 when userId is not numeric', async () => {
+      const res = await request(app).get('/api/practice/list?userId=test');
+      expect(res.status).toBe(400);
+      expect(res.body.error.message).toBe('用户ID无效');
+    });
+
     test('returns 200 with empty array for new user', async () => {
       const res = await request(app).get(`/api/practice/list?userId=${testUser.id}`);
       expect(res.status).toBe(200);

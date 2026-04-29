@@ -2,6 +2,14 @@ const express = require('express');
 const router = express.Router();
 const { sqlAll, sqlRun } = require('../models/database');
 
+function parsePositiveInteger(value) {
+  const parsed = Number(value);
+  if (!Number.isInteger(parsed) || parsed <= 0) {
+    return null;
+  }
+  return parsed;
+}
+
 // 获取练习记录
 router.get('/list', async (req, res) => {
   const { userId, limit = 20, offset = 0, styleId } = req.query;
@@ -10,8 +18,13 @@ router.get('/list', async (req, res) => {
     return res.status(400).json({ error: { message: '缺少用户ID' } });
   }
 
+  const parsedUserId = parsePositiveInteger(userId);
+  if (parsedUserId === null) {
+    return res.status(400).json({ error: { message: '用户ID无效' } });
+  }
+
   let query = 'SELECT * FROM practice_records WHERE user_id = ?';
-  const params = [userId];
+  const params = [parsedUserId];
 
   if (styleId) {
     query += ' AND style_id = ?';
