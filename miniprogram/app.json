@@ -46,6 +46,12 @@
         "selectedIconPath": "images/styles-active.png"
       },
       {
+        "pagePath": "pages/practice/practice",
+        "text": "练习",
+        "iconPath": "images/practice.png",
+        "selectedIconPath": "images/practice-active.png"
+      },
+      {
         "pagePath": "pages/mine/mine",
         "text": "我的",
         "iconPath": "images/mine.png",
