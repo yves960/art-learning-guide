@@ -47,7 +47,7 @@ app.use((err, req, res, next) => {
 async function start() {
   try {
     await initDatabase();
-    console.log(`📦 数据库模式: ${isMySQLMode() ? 'MySQL' : 'SQLite'}`);
+    console.log(`📦 数据库模式: ${isMySQLMode() ? 'MySQL' : 'SQLite（本地 fallback）'}`);
   } catch (err) {
     console.error('数据库初始化失败:', err.message);
   }
@@ -58,7 +58,7 @@ async function start() {
   🎨 艺术学习指南服务启动成功！
   📍 服务地址: http://localhost:${PORT}
   📚 已加载 ${stylesData.styles.length} 种艺术风格
-  🗄️  数据库: ${isMySQLMode() ? 'MySQL' : 'SQLite'}
+  🗄️  数据库: ${isMySQLMode() ? 'MySQL' : 'SQLite（本地 fallback ./data/art-learning.db）'}
       `);
     });
   }

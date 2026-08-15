@@ -1,8 +1,12 @@
 const path = require('path');
 const fs = require('fs');
 
-// 检测是否配置了 MySQL 环境变量
+// 检测是否配置了 MySQL 环境变量（云托管/生产：始终走这条路径）
 const hasMySQLConfig = !!(process.env.DB_HOST && process.env.DB_USER && process.env.DB_PASSWORD);
+
+// 运行时实际生效的模式：配置了 MySQL 则默认 MySQL，连接失败时自动降级为 SQLite
+// 注意：仅用于运行时查询路由，云部署不受影响（能连上就用 MySQL）
+let usingMySQL = hasMySQLConfig;
 
 let db; // sqlite3 db instance
 let mysqlPool; // mysql2 pool instance
@@ -187,7 +191,7 @@ async function createMySQLTables() {
 // MySQL: pool.query(sql, params) -> [rows]
 function sqlGet(sql, params) {
   return new Promise((resolve, reject) => {
-    if (hasMySQLConfig) {
+    if (usingMySQL) {
       mysqlPool.query(sql, params)
         .then(([rows]) => resolve(rows[0] || null))
         .catch(reject);
@@ -205,7 +209,7 @@ function sqlGet(sql, params) {
 // MySQL: pool.execute(sql, params) -> [result]
 function sqlRun(sql, params) {
   return new Promise((resolve, reject) => {
-    if (hasMySQLConfig) {
+    if (usingMySQL) {
       mysqlPool.execute(sql, params)
         .then(([result]) => resolve({ lastID: result.insertId, changes: result.affectedRows }))
         .catch(reject);
@@ -223,7 +227,7 @@ function sqlRun(sql, params) {
 // MySQL: pool.query(sql, params) -> [rows]
 function sqlAll(sql, params) {
   return new Promise((resolve, reject) => {
-    if (hasMySQLConfig) {
+    if (usingMySQL) {
       mysqlPool.query(sql, params)
         .then(([rows]) => resolve(rows))
         .catch(reject);
@@ -238,22 +242,37 @@ function sqlAll(sql, params) {
 
 // ==================== 初始化与导出 ====================
 
-function initDatabase() {
+async function initDatabase() {
   if (hasMySQLConfig) {
-    return initMySQL();
+    try {
+      await initMySQL();
+      console.log('✓ 当前使用数据库: MySQL（环境变量配置）');
+      return mysqlPool;
+    } catch (err) {
+      // 本地/异常场景兜底：MySQL 连不上时自动 fallback 到 SQLite，保证服务可用
+      console.warn(`⚠ MySQL 连接失败: ${err.message}`);
+      console.warn('↩ 已自动 fallback 到 SQLite (./data/art-learning.db)');
+      if (mysqlPool) {
+        await mysqlPool.end().catch(() => {});
+        mysqlPool = null;
+      }
+      usingMySQL = false; // 后续查询统一走 SQLite
+    }
+  } else {
+    console.log('未配置 MySQL 环境变量（DB_HOST/DB_USER/DB_PASSWORD），直接使用 SQLite');
   }
   return initSQLite();
 }
 
 function getDatabase() {
-  if (hasMySQLConfig) {
+  if (usingMySQL) {
     return mysqlPool;
   }
   return db;
 }
 
 function isMySQLMode() {
-  return hasMySQLConfig;
+  return usingMySQL;
 }
 
 module.exports = {
