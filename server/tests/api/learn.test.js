@@ -13,6 +13,29 @@ describe('Learn API', () => {
     });
   });
 
+  describe('GET /api/learn/paths', () => {
+    test('returns 200 with paths for all styles', async () => {
+      const res = await request(app).get('/api/learn/paths');
+      expect(res.status).toBe(200);
+      expect(res.body.total).toBeGreaterThan(0);
+      expect(Array.isArray(res.body.paths)).toBe(true);
+      const first = res.body.paths[0];
+      expect(first.styleId).toBeDefined();
+      expect(first.styleName).toBeDefined();
+      expect(Array.isArray(first.levels)).toBe(true);
+      expect(first.levels[0].path.length).toBeGreaterThan(0);
+    });
+
+    test('returns 200 with single level when level specified', async () => {
+      const res = await request(app).get('/api/learn/paths?level=beginner');
+      expect(res.status).toBe(200);
+      expect(res.body.level).toBe('beginner');
+      expect(res.body.paths[0].level).toBe('beginner');
+      expect(res.body.paths[0].path).toBeDefined();
+      expect(res.body.paths[0].levels).toBeUndefined();
+    });
+  });
+
   describe('GET /api/learn/path/:styleId', () => {
     test('returns 200 with learning path for beginner', async () => {
       const res = await request(app).get('/api/learn/path/realism?level=beginner');

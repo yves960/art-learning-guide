@@ -10,6 +10,42 @@ function safeJsonParse(str, fallback) {
   }
 }
 
+// 获取全部学习路径（可选 ?level=beginner|intermediate|advanced 只返回单级）
+router.get('/paths', (req, res) => {
+  const stylesData = req.app.locals.stylesData;
+  const { level } = req.query;
+
+  const paths = stylesData.styles
+    .filter(s => s.learningPath && (level ? s.learningPath[level] : true))
+    .map(s => {
+      if (level) {
+        const steps = s.learningPath[level] || [];
+        return {
+          styleId: s.id,
+          styleName: s.name,
+          level,
+          totalSteps: steps.length,
+          path: steps
+        };
+      }
+      return {
+        styleId: s.id,
+        styleName: s.name,
+        levels: Object.entries(s.learningPath).map(([lv, steps]) => ({
+          level: lv,
+          totalSteps: steps.length,
+          path: steps
+        }))
+      };
+    });
+
+  res.json({
+    total: paths.length,
+    ...(level ? { level } : {}),
+    paths
+  });
+});
+
 // 获取学习路径
 router.get('/path/:styleId', (req, res) => {
   const stylesData = req.app.locals.stylesData;
