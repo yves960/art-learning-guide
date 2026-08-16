@@ -1,7 +1,24 @@
+// 后端地址：默认微信云托管。
+// 本地开发可在开发者工具控制台执行一次切到本地后端：
+//   wx.setStorageSync('ART_LEARNING_SERVER_URL', 'http://127.0.0.1:3001/api')
+// 清除则恢复默认：wx.removeStorageSync('ART_LEARNING_SERVER_URL')
+// （小程序运行时无 process.env，用 storage 键作等价的环境变量入口）
+const DEFAULT_SERVER_URL = 'https://art-learning-guide-244975-6-1421126592.sh.run.tcloudbase.com/api';
+
+function resolveServerUrl() {
+  try {
+    const override = wx.getStorageSync('ART_LEARNING_SERVER_URL');
+    if (override) return override;
+  } catch (e) {
+    // storage 不可用时回退默认值
+  }
+  return DEFAULT_SERVER_URL;
+}
+
 App({
   globalData: {
     userInfo: null,
-    serverUrl: 'https://art-learning-guide-244975-6-1421126592.sh.run.tcloudbase.com/api',
+    serverUrl: DEFAULT_SERVER_URL,
     token: '',
     currentStyle: null,
     learningLevel: 'beginner', // beginner, intermediate, advanced
@@ -10,6 +27,7 @@ App({
   },
 
   onLaunch() {
+    this.globalData.serverUrl = resolveServerUrl();
     this.detectEnvironment();
     this.checkLogin();
     this.loadUserPreferences();
