@@ -14,6 +14,31 @@ describe('Styles API', () => {
     });
   });
 
+  describe('GET /api/styles/featured', () => {
+    test('returns 200 with up to 6 featured styles', async () => {
+      const res = await request(app).get('/api/styles/featured');
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body.styles)).toBe(true);
+      expect(res.body.styles.length).toBeGreaterThan(0);
+      expect(res.body.styles.length).toBeLessThanOrEqual(6);
+      expect(res.body.total).toBe(res.body.styles.length);
+      expect(res.body.styles[0].id).toBeDefined();
+      expect(res.body.styles[0].learningPath).toBeDefined();
+    });
+
+    test('respects limit query param', async () => {
+      const res = await request(app).get('/api/styles/featured?limit=3');
+      expect(res.status).toBe(200);
+      expect(res.body.styles.length).toBeLessThanOrEqual(3);
+    });
+
+    test('does not shadow GET /api/styles/:styleId', async () => {
+      const res = await request(app).get('/api/styles/realism');
+      expect(res.status).toBe(200);
+      expect(res.body.id).toBe('realism');
+    });
+  });
+
   describe('GET /api/styles/:styleId', () => {
     test('returns 200 for valid style (realism)', async () => {
       const res = await request(app).get('/api/styles/realism');

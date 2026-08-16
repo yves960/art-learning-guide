@@ -11,6 +11,20 @@ router.get('/', (req, res) => {
   });
 });
 
+// 获取精选风格（is_featured 标记优先；数据未标记时按声明顺序取前 N 个，保证稳定）
+router.get('/featured', (req, res) => {
+  const stylesData = req.app.locals.stylesData;
+  const limit = Math.max(1, parseInt(req.query.limit, 10) || 6);
+
+  const marked = stylesData.styles.filter(s => s.is_featured === true);
+  const featured = (marked.length > 0 ? marked : stylesData.styles).slice(0, limit);
+
+  res.json({
+    styles: featured,
+    total: featured.length
+  });
+});
+
 // 搜索风格
 router.get('/search', (req, res) => {
   const { q } = req.query;
